@@ -6,7 +6,7 @@ Talk, and it turns into text on your own computer. No account, no cloud, no subs
 
 ### [⬇ Download for Mac (Apple Silicon)](https://github.com/SanrachnaLabs/voice-notes-tinyasr/releases/latest/download/VoiceNotes-TinyASR-mac-arm64.dmg)
 
-Early build. macOS will warn you the first time: see [Install on a Mac](#install-on-a-mac). Windows and Android builds are planned.
+Early build. macOS will warn you the first time: see [Install on a Mac](#install-on-a-mac). **Windows:** [download the installer](https://github.com/SanrachnaLabs/voice-notes-tinyasr/releases/latest/download/VoiceNotes-TinyASR-windows-x64-setup.exe) (x64, untested on a real PC, unsigned so Windows will likely warn you). An Android build is planned.
 
 <img src="docs/screenshot.jpg" alt="The notes list, shown with made-up sample notes" width="320">
 
@@ -30,7 +30,7 @@ Most voice tools ship your audio to someone else's server, then ask you to trust
 
 ## Status
 
-Early (`v0.1.1`). Built and tried only on **Apple Silicon Macs**. Windows, Linux and Android targets exist in the code but are untested. Expect rough edges, and please [report them](https://github.com/SanrachnaLabs/voice-notes-tinyasr/issues).
+Early (`v0.1.1`). Built and tried only on **Apple Silicon Macs**. The Windows installer builds and passes automated tests, but nobody has tried it on a real PC. Linux and Android targets exist in the code but are untested. Expect rough edges, and please [report them](https://github.com/SanrachnaLabs/voice-notes-tinyasr/issues).
 
 ## Install on a Mac
 
