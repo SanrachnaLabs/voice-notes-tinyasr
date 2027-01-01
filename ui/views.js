@@ -127,7 +127,7 @@ export const views = {
       <h2>Dictation</h2><div class="group">${link("#languages", "Language", escape(languageName(language)))}<div class="item"><span class="grow">Start or stop</span><span class="dim">⌘ / Ctrl + Enter</span></div></div>
       <h2>Appearance</h2><div class="group"><div class="item"><span class="grow">Theme</span><div class="seg">${themes}</div></div><div class="item"><span class="grow">Accent</span><div class="seg">${swatches}</div></div></div>
       <h2>Library</h2><div class="group">${link("#tags", "Tags", library.tags.length)}<button class="item" data-do="export" ${library.recordings.length ? "" : "disabled"}><span class="grow">Export notes as JSON</span><span class="dim">Text and tags</span></button><button class="item danger" data-do="dropall" ${audio ? "" : "disabled"}><span class="grow">Delete all audio, keep text</span><span class="dim">${audio} notes</span></button></div>
-      <h2>About</h2><div class="group"><div class="item"><span class="grow">Version</span><span class="dim">0.1.0</span></div>${link("#about", "Privacy and licenses")}</div></div>`;
+      <h2>About</h2><div class="group"><div class="item"><span class="grow">Version</span><span class="dim">0.1.1</span></div>${link("#about", "Privacy and licenses")}</div></div>`;
   },
 
   languages({ packs, language, downloading }) {

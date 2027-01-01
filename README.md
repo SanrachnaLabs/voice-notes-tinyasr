@@ -30,7 +30,7 @@ Most voice tools ship your audio to someone else's server, then ask you to trust
 
 ## Status
 
-Early (`v0.1.0`). Built and tried only on **Apple Silicon Macs**. Windows, Linux and Android targets exist in the code but are untested. Expect rough edges, and please [report them](https://github.com/SanrachnaLabs/voice-notes-tinyasr/issues).
+Early (`v0.1.1`). Built and tried only on **Apple Silicon Macs**. Windows, Linux and Android targets exist in the code but are untested. Expect rough edges, and please [report them](https://github.com/SanrachnaLabs/voice-notes-tinyasr/issues).
 
 ## Install on a Mac
 

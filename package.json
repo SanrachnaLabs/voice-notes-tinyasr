@@ -2,7 +2,7 @@
   "name": "tinyasr-dictation",
   "private": true,
   "license": "Apache-2.0",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "scripts": {
     "frontend": "node scripts/fetch-models.mjs && node scripts/stage-ui.mjs",
