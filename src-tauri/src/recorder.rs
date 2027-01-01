@@ -342,32 +342,3 @@ mod tests {
         );
     }
 }
-
-#[cfg(test)]
-mod long_probe {
-    use super::*;
-    #[test]
-    fn probe() {
-        let cache = tempfile::tempdir().unwrap();
-        let mut models = packs::load(cache.path(), "en-ru-uk", "en").unwrap();
-        models.set_threads(4);
-        let mut reader = hound::WavReader::open(std::env::var("LONG_WAV").unwrap()).unwrap();
-        let samples: Vec<f32> = reader.samples::<i16>().map(|s| s.unwrap() as f32 / 32768.0).collect();
-        let gain: f32 = std::env::var("GAIN").ok().and_then(|g| g.parse().ok()).unwrap_or(1.0);
-        let samples: Vec<f32> = samples.iter().map(|s| (s * gain).clamp(-1.0, 1.0)).collect();
-        let origin = Instant::now();
-        let options = Options { clock: Some(Box::new(move || origin.elapsed().as_secs_f64())), ..Options::default() };
-        let mut session = Session::new(&models, "en", options).unwrap();
-        let (mut t, mut last) = (Transcript::default(), 0usize);
-        for (i, chunk) in samples.chunks(640).enumerate() {
-            t.update(session.push(chunk));
-            let n = t.display.len();
-            if n + 40 < last { println!("SHRANK at {}s: {last} -> {n}", i / 25); }
-            last = n;
-            if i % 250 == 249 { println!("{}s chars={n} committed={}", (i + 1) / 25, t.committed.len()); }
-        }
-        let before = t.display.len();
-        t.update(session.finish());
-        println!("gain {gain} finish: {before} -> {}", t.display.len());
-    }
-}
