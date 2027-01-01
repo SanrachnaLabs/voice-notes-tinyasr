@@ -1,0 +1,62 @@
+name: Windows installer
+
+# Run by hand to get the installer as a build artifact. When a release is
+# published, the installer is also attached to that release.
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Fetch models and stage the UI
+        run: npm run frontend
+      - name: Make a spoken test clip
+        shell: powershell
+        run: |
+          Add-Type -AssemblyName System.Speech
+          $voice = New-Object System.Speech.Synthesis.SpeechSynthesizer
+          $format = New-Object System.Speech.AudioFormat.SpeechAudioFormatInfo(16000, [System.Speech.AudioFormat.AudioBitsPerSample]::Sixteen, [System.Speech.AudioFormat.AudioChannel]::Mono)
+          $voice.SetOutputToWaveFile("$env:RUNNER_TEMP\test.wav", $format)
+          $voice.Speak("This is a local dictation test")
+          $voice.Dispose()
+      - name: Test
+        run: cargo test --locked --manifest-path src-tauri/Cargo.toml
+        env:
+          TINYASR_TEST_WAV: ${{ runner.temp }}\test.wav
+      - name: Build installer
+        run: npm run tauri -- build --bundles nsis
+      - name: Give the installer a stable name
+        shell: bash
+        run: cp src-tauri/target/release/bundle/nsis/*-setup.exe VoiceNotes-TinyASR-windows-x64-setup.exe
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows-installer
+          path: VoiceNotes-TinyASR-windows-x64-setup.exe
+          if-no-files-found: error
+
+  attach:
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: windows-installer
+      - run: gh release upload "$TAG" VoiceNotes-TinyASR-windows-x64-setup.exe --repo "$GITHUB_REPOSITORY" --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
