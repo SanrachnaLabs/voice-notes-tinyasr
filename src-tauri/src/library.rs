@@ -2,7 +2,7 @@ use rusqlite::{Connection, DatabaseName, OptionalExtension, params};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::{io, path::Path, sync::Mutex};
-use tauri::{State, ipc::Response};
+use tauri::{AppHandle, Manager, State, ipc::Response};
 use tempfile::NamedTempFile;
 
 use crate::{AppState, failure};
@@ -170,10 +170,40 @@ fn load_audio(path: &Path, id: &str) -> Result<Vec<u8>, String> {
     Ok(audio.unwrap_or_default())
 }
 
+/// Writes the exported notes to the Downloads folder and returns the file name.
+#[tauri::command]
+pub fn export_notes(app: AppHandle, name: String, contents: String) -> Result<String, String> {
+    let folder = app.path().download_dir().map_err(failure)?;
+    write_export(&folder, &name, &contents)?;
+    Ok(name)
+}
+
+/// Never overwrites, and accepts only a plain `.json` file name.
+fn write_export(folder: &Path, name: &str, contents: &str) -> Result<(), String> {
+    let plain = name
+        .chars()
+        .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '.');
+    if !plain || name.starts_with('.') || !name.ends_with(".json") {
+        return Err("Invalid export file name.".into());
+    }
+    let mut file = std::fs::File::create_new(folder.join(name)).map_err(failure)?;
+    io::Write::write_all(&mut file, contents.as_bytes()).map_err(failure)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use std::io::Write;
+
+    #[test]
+    fn export_stays_in_its_folder_and_never_overwrites() {
+        let temp = tempfile::tempdir().unwrap();
+        write_export(temp.path(), "notes-1.json", "first").unwrap();
+        assert!(write_export(temp.path(), "notes-1.json", "second").is_err());
+        assert!(write_export(temp.path(), "../notes.json", "x").is_err());
+        let saved = std::fs::read_to_string(temp.path().join("notes-1.json")).unwrap();
+        assert_eq!(saved, "first");
+    }
 
     #[test]
     fn audio_and_metadata_save_and_delete_atomically() {

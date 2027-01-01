@@ -18,6 +18,7 @@ Most voice tools ship your audio to someone else's server, then ask you to trust
 - **Offline.** The only time the app goes online is when you ask it to download a language pack.
 - **No account.** Nothing to sign up for, nothing to cancel.
 - **Open source.** Don't take our word for any of this. Read the code.
+- **Easy to leave.** Settings → Export notes as JSON saves your text and tags to Downloads. Audio is not included.
 
 ## What it does
 

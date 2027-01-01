@@ -42,6 +42,7 @@ pub fn run() {
             library::read_library,
             library::write_library,
             library::read_recording_audio,
+            library::export_notes,
             packs::list_packs,
             packs::download_pack,
             packs::remove_pack,

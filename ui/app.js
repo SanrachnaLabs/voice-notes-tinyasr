@@ -1,3 +1,4 @@
+import { buildExport, localDate, localTime } from "./export.js";
 import { Channel, invoke } from "./native.js";
 import { editLibrary, readAudio, readLibrary } from "./library-store.js";
 import { cleanName, nameKey } from "./library-ui.js";
@@ -347,6 +348,18 @@ async function removeTag(id, into) {
 
 const actions = {
   record,
+  export: async () => {
+    await flushEdit();
+    const now = new Date();
+    const name = `voice-notes-${localDate(now)}-${localTime(now).replaceAll(":", "")}.json`;
+    try {
+      // What is on screen: notes and audio awaiting an Undo are already left out.
+      const contents = JSON.stringify(buildExport(visible().library, now), null, 2);
+      toast(`Saved to Downloads: ${await invoke("export_notes", { name, contents })}`);
+    } catch (error) {
+      toast(error.message);
+    }
+  },
   stop: () => stop(),
   discard: () => ui.phase === "unsaved" ? discard() : stop(true),
   retry: () => save(take.note),
