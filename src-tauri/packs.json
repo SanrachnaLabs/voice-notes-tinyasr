@@ -1,0 +1,393 @@
+[
+  {
+    "id": "en-ru-uk",
+    "name": "English, Russian, Ukrainian",
+    "languages": [
+      "en",
+      "ru",
+      "uk"
+    ],
+    "size": 33400935,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/en-ru-uk.tzf.gz"
+  },
+  {
+    "id": "en-es-it-pt",
+    "name": "Spanish, Italian, Portuguese",
+    "languages": [
+      "es",
+      "it",
+      "pt"
+    ],
+    "size": 32201841,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/en-es-it-pt.tzf.gz"
+  },
+  {
+    "id": "uz",
+    "name": "Uzbek",
+    "languages": [
+      "uz-Latn",
+      "uz-Latin-Russian",
+      "uz-Cyrl"
+    ],
+    "size": 34192850,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/uz.tzf.gz"
+  },
+  {
+    "id": "fa",
+    "name": "Persian",
+    "languages": [
+      "fa"
+    ],
+    "size": 35815700,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/fa.tzf.gz"
+  },
+  {
+    "id": "en-km",
+    "name": "Khmer",
+    "languages": [
+      "km"
+    ],
+    "size": 30127841,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/en-km.tzf.gz"
+  },
+  {
+    "id": "ar",
+    "name": "Arabic (standard + 11 dialects)",
+    "languages": [
+      "ar",
+      "ar-EG",
+      "ar-Levantine",
+      "ar-Gulf",
+      "ar-IQ",
+      "ar-MA",
+      "ar-DZ",
+      "ar-TN",
+      "ar-LY",
+      "ar-SD",
+      "ar-YE",
+      "ar-MR"
+    ],
+    "size": 31288207,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/ar.tzf.gz"
+  },
+  {
+    "id": "id-ms",
+    "name": "Indonesian, Malay",
+    "languages": [
+      "id",
+      "ms"
+    ],
+    "size": 31307751,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/id-ms.tzf.gz"
+  },
+  {
+    "id": "fr-de",
+    "name": "French, German",
+    "languages": [
+      "fr",
+      "de"
+    ],
+    "size": 32274593,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/fr-de.tzf.gz"
+  },
+  {
+    "id": "zh",
+    "name": "Chinese (Simplified, Traditional)",
+    "languages": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "size": 37248441,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/zh.tzf.gz"
+  },
+  {
+    "id": "tr-az",
+    "name": "Turkish, Azerbaijani",
+    "languages": [
+      "tr",
+      "az"
+    ],
+    "size": 31313514,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/tr-az.tzf.gz"
+  },
+  {
+    "id": "hi-mr-ur",
+    "name": "Hindi, Marathi, Urdu",
+    "languages": [
+      "hi",
+      "hi-Deva",
+      "mr",
+      "mr-Deva",
+      "ur"
+    ],
+    "size": 31845599,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/hi-mr-ur.tzf.gz"
+  },
+  {
+    "id": "pl-cs-sk",
+    "name": "Polish, Czech, Slovak",
+    "languages": [
+      "pl",
+      "cs",
+      "sk"
+    ],
+    "size": 31813790,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/pl-cs-sk.tzf.gz"
+  },
+  {
+    "id": "bg-sr-hr-bs-sl-mk",
+    "name": "Bulgarian, Serbian, Croatian, Bosnian, Slovenian, Macedonian",
+    "languages": [
+      "bg",
+      "sr",
+      "sr_latn",
+      "hr",
+      "bs",
+      "sl",
+      "mk"
+    ],
+    "size": 36792926,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/bg-sr-hr-bs-sl-mk.tzf.gz"
+  },
+  {
+    "id": "ko",
+    "name": "Korean",
+    "languages": [
+      "ko"
+    ],
+    "size": 37771646,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/ko.tzf.gz"
+  },
+  {
+    "id": "vi",
+    "name": "Vietnamese",
+    "languages": [
+      "vi"
+    ],
+    "size": 36794081,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/vi.tzf.gz"
+  },
+  {
+    "id": "nl-sv-no-da-is-af",
+    "name": "Dutch, Swedish, Norwegian, Danish, Icelandic, Afrikaans",
+    "languages": [
+      "nl",
+      "sv",
+      "no-Bokmål",
+      "no-Nynorsk",
+      "da",
+      "is",
+      "af"
+    ],
+    "size": 38278216,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/nl-sv-no-da-is-af.tzf.gz"
+  },
+  {
+    "id": "ja",
+    "name": "Japanese (Standard, Hiragana, Katakana)",
+    "languages": [
+      "ja",
+      "ja-Hira",
+      "ja-Kana"
+    ],
+    "size": 38764152,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/ja.tzf.gz"
+  },
+  {
+    "id": "he",
+    "name": "Hebrew",
+    "languages": [
+      "he"
+    ],
+    "size": 37799563,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/he.tzf.gz"
+  },
+  {
+    "id": "kk-ky",
+    "name": "Kazakh, Kyrgyz",
+    "languages": [
+      "kk",
+      "ky"
+    ],
+    "size": 37766871,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/kk-ky.tzf.gz"
+  },
+  {
+    "id": "th-lo",
+    "name": "Thai, Lao",
+    "languages": [
+      "th",
+      "lo"
+    ],
+    "size": 36804890,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/th-lo.tzf.gz"
+  },
+  {
+    "id": "my",
+    "name": "Burmese",
+    "languages": [
+      "my"
+    ],
+    "size": 35838550,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/my.tzf.gz"
+  },
+  {
+    "id": "gu-bn-pa-si-or-as",
+    "name": "Gujarati, Bengali, Punjabi, Sinhala, Odia, Assamese",
+    "languages": [
+      "gu",
+      "bn",
+      "pa",
+      "si",
+      "or",
+      "as"
+    ],
+    "size": 38290793,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/gu-bn-pa-si-or-as.tzf.gz"
+  },
+  {
+    "id": "ta-te-kn-ml",
+    "name": "Tamil, Telugu, Kannada, Malayalam",
+    "languages": [
+      "ta",
+      "te",
+      "kn",
+      "ml"
+    ],
+    "size": 38749394,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/ta-te-kn-ml.tzf.gz"
+  },
+  {
+    "id": "hu-fi-et",
+    "name": "Hungarian, Finnish, Estonian",
+    "languages": [
+      "hu",
+      "fi",
+      "et"
+    ],
+    "size": 37774766,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/hu-fi-et.tzf.gz"
+  },
+  {
+    "id": "ro-sq",
+    "name": "Romanian, Albanian",
+    "languages": [
+      "ro",
+      "sq"
+    ],
+    "size": 36809390,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/ro-sq.tzf.gz"
+  },
+  {
+    "id": "el",
+    "name": "Greek",
+    "languages": [
+      "el"
+    ],
+    "size": 35845004,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/el.tzf.gz"
+  },
+  {
+    "id": "ka-hy",
+    "name": "Georgian, Armenian",
+    "languages": [
+      "ka",
+      "hy"
+    ],
+    "size": 36813389,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/ka-hy.tzf.gz"
+  },
+  {
+    "id": "yue",
+    "name": "Cantonese",
+    "languages": [
+      "yue"
+    ],
+    "size": 39728127,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/yue.tzf.gz"
+  },
+  {
+    "id": "lt-lv",
+    "name": "Lithuanian, Latvian",
+    "languages": [
+      "lt",
+      "lv"
+    ],
+    "size": 36807639,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/lt-lv.tzf.gz"
+  },
+  {
+    "id": "ku",
+    "name": "Kurdish (Kurmanji, Sorani)",
+    "languages": [
+      "ku-Kurmanji",
+      "ku-Sorani"
+    ],
+    "size": 36787172,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/ku.tzf.gz"
+  },
+  {
+    "id": "tt-ba",
+    "name": "Tatar, Bashkir",
+    "languages": [
+      "tt",
+      "ba"
+    ],
+    "size": 37754690,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/tt-ba.tzf.gz"
+  },
+  {
+    "id": "mn",
+    "name": "Mongolian",
+    "languages": [
+      "mn"
+    ],
+    "size": 36715471,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/mn.tzf.gz"
+  },
+  {
+    "id": "tg",
+    "name": "Tajik",
+    "languages": [
+      "tg"
+    ],
+    "size": 36742404,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/tg.tzf.gz"
+  },
+  {
+    "id": "tk",
+    "name": "Turkmen",
+    "languages": [
+      "tk"
+    ],
+    "size": 36778359,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/tk.tzf.gz"
+  },
+  {
+    "id": "am",
+    "name": "Amharic",
+    "languages": [
+      "am"
+    ],
+    "size": 36730123,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/am.tzf.gz"
+  },
+  {
+    "id": "be",
+    "name": "Belarusian",
+    "languages": [
+      "be"
+    ],
+    "size": 36771925,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/be.tzf.gz"
+  },
+  {
+    "id": "bn",
+    "name": "Bengali",
+    "languages": [
+      "bn"
+    ],
+    "size": 35834382,
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/bn.tzf.gz"
+  }
+]

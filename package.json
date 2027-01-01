@@ -1,0 +1,16 @@
+{
+  "name": "tinyasr-dictation",
+  "private": true,
+  "license": "Apache-2.0",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "frontend": "node scripts/fetch-models.mjs && node scripts/stage-ui.mjs",
+    "tauri": "tauri",
+    "release:mac": "sh scripts/release-mac.sh",
+    "android:configure": "node scripts/configure-android.mjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1"
+  }
+}

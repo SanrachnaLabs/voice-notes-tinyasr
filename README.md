@@ -1,0 +1,62 @@
+# Voice Notes - TinyASR
+
+**Your voice. Your machine. Nobody else's business.**
+
+Talk, and it turns into text on your own computer. No account, no cloud, no subscription, no telemetry. Big Tech does not need to hear your grocery list, your half-formed ideas or your rant about Monday.
+
+<img src="docs/screenshot.jpg" alt="The notes list, shown with made-up sample notes" width="320">
+
+## Why
+
+Most voice tools ship your audio to someone else's server, then ask you to trust them with it. This one never sends it anywhere. Speech recognition runs locally, so it works on a plane, in a basement, or with the router unplugged.
+
+- **Local first.** Audio and text live in a database on your disk.
+- **Offline.** The only time the app goes online is when you ask it to download a language pack.
+- **No account.** Nothing to sign up for, nothing to cancel.
+- **Open source.** Don't take our word for any of this. Read the code.
+
+## What it does
+
+- Press the mic and talk. The transcript builds as you go.
+- Notes save themselves, audio and text.
+- Edit, copy, tag, search and play back.
+- Delete a note, or drop the audio and keep the words.
+- English, Russian and Ukrainian are built in. More language packs in Settings.
+
+## Status
+
+Early (`v0.1.0`). Built and tried only on **Apple Silicon Macs**. Windows, Linux and Android targets exist in the code but are untested. Expect rough edges, and please [report them](https://github.com/SanrachnaLabs/voice-notes-tinyasr/issues).
+
+## Run it
+
+There is no prebuilt download yet, so build it yourself. You need Node.js, Rust and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/).
+
+```sh
+git clone https://github.com/SanrachnaLabs/voice-notes-tinyasr.git
+cd voice-notes-tinyasr
+npm ci
+npm run tauri -- dev    # try it
+npm run release:mac     # build a .dmg
+```
+
+The first build downloads the speech model and Silero VAD once, and checks their checksums.
+
+## Tests
+
+```sh
+npm run frontend
+cargo test --locked --manifest-path src-tauri/Cargo.toml
+```
+
+Set `TINYASR_TEST_WAV` to a 16 kHz mono PCM WAV saying "This is a local dictation test" to also test transcription.
+
+## Layout
+
+- `ui/`: the app's HTML, CSS and JavaScript. No framework.
+- `src-tauri/`: audio capture, transcription, language packs and the SQLite library.
+
+## Credits and license
+
+Speech recognition is [TinyASR](https://github.com/dkaraush/tinyasr) by dkaraush (Apache 2.0). Voice detection is Silero VAD (MIT). This is a separate project, not an official TinyASR app. The engine revision is recorded in [UPSTREAM.md](src-tauri/vendor/tinyasr/UPSTREAM.md).
+
+The app's code is licensed under [Apache 2.0](LICENSE).
