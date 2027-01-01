@@ -151,8 +151,8 @@ export const views = {
     const main = phase === "failed" ? '<button class="done" data-do="leave">Back to notes</button>'
       : phase === "unsaved" ? '<button class="done" data-do="retry">Try saving again</button>'
       : `<button class="done" data-do="stop" ${phase === "recording" ? "" : "disabled"}>Save note</button>`;
-    return `<div class="recorder ${phase === "recording" ? "listening" : ""}"><div class="status" role="status"><i></i><span>${escape(label)}</span><span id="time" role="timer">00:00</span></div>
-      <div id="live" dir="auto" aria-live="polite"></div>${main}
+    return `<div class="recorder ${phase === "recording" ? "listening" : ""}"><div class="status" role="status"><i></i><span id="state">${escape(label)}</span><span id="time" role="timer">00:00</span></div>
+      <div id="live" dir="auto" aria-live="polite"></div><div id="wave" aria-hidden="true">${"<i></i>".repeat(48)}</div>${main}
       ${phase === "recording" || phase === "unsaved" ? '<div class="sub"><button class="danger" data-do="discard">Discard</button></div>' : ""}</div>`;
   },
 };

@@ -167,9 +167,28 @@ audio.ontimeupdate = () => {
 
 /* Recording */
 
+const BARS = 48;
+// Input quieter than this is silence or a muted microphone.
+const AUDIBLE = 0.004;
+
+function showLevels() {
+  const bars = $("#wave")?.children;
+  if (!bars || !take) return;
+  const offset = BARS - take.levels.length;
+  [...bars].forEach((bar, at) => {
+    const rms = take.levels[at - offset] ?? 0;
+    bar.style.height = `${3 + 33 * Math.min(1, Math.max(0, rms - 0.002) / 0.03) ** 0.6}px`;
+  });
+  if (ui.phase === "recording") {
+    const quiet = Date.now() - take.heard > 4000;
+    $("#state").textContent = quiet ? "Can’t hear you. Check your microphone." : "Listening";
+  }
+}
+
 function showLive() {
   const live = $("#live");
   if (!live || !take) return;
+  showLevels();
   const [, before, latest] = take.text.match(/^([\s\S]*?)((?:\s*\S+){0,3}\s*)$/);
   const mark = document.createElement("mark");
   mark.textContent = latest;
@@ -196,7 +215,7 @@ async function record() {
   await flushEdit();
   stopAudio();
   $("#toast").hidden = true;
-  take = { text: "", language: ui.language, started: 0, discard: false };
+  take = { text: "", language: ui.language, started: 0, discard: false, levels: [], heard: 0 };
   go("record");
   phase("preparing");
   try {
@@ -212,7 +231,12 @@ async function record() {
 function onRecording(event) {
   if (event.type === "listening") {
     take.started = Date.now();
+    take.heard = take.started;
     phase("recording");
+  } else if (event.type === "level") {
+    take.levels = [...take.levels, event.rms].slice(-BARS);
+    if (event.rms > AUDIBLE) take.heard = Date.now();
+    showLevels();
   } else if (event.type === "transcript") {
     take.text = event.text;
     showLive();

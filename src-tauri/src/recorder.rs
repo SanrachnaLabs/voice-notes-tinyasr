@@ -36,6 +36,8 @@ struct Active {
 pub enum Update {
     Listening,
     Transcript { text: String },
+    /// Loudness of the microphone input as captured (RMS, 0 to 1).
+    Level { rms: f32 },
     Finished { text: String, duration: f64 },
     Error { message: String },
 }
@@ -89,13 +91,19 @@ pub fn start_recording(
                 let mut words = Transcript::default();
                 let mut resampler = Resampler::new(rate);
                 let mut length = 0_u64;
+                let mut gain = Gain::default();
+                let mut meter = Meter::default();
                 stream.play().map_err(failure)?;
                 events.send(Update::Listening).map_err(failure)?;
                 let mut consume = |input: Vec<f32>| -> Result<(), String> {
-                    let pcm = resampler.process(&input);
+                    let mut pcm = resampler.process(&input);
                     if pcm.is_empty() {
                         return Ok(());
                     }
+                    if let Some(rms) = meter.push(&pcm) {
+                        events.send(Update::Level { rms }).map_err(failure)?;
+                    }
+                    gain.apply(&mut pcm);
                     for &sample in &pcm {
                         audio
                             .write_sample((sample.clamp(-1.0, 1.0) * i16::MAX as f32) as i16)
@@ -257,35 +265,88 @@ impl Resampler {
     }
 }
 
+/// Reports loudness about ten times a second.
+#[derive(Default)]
+struct Meter {
+    squares: f32,
+    count: u32,
+}
+impl Meter {
+    fn push(&mut self, pcm: &[f32]) -> Option<f32> {
+        self.squares += pcm.iter().map(|value| value * value).sum::<f32>();
+        self.count += pcm.len() as u32;
+        if self.count < MODEL_RATE / 10 {
+            return None;
+        }
+        let rms = (self.squares / self.count as f32).sqrt();
+        *self = Self::default();
+        Some(rms)
+    }
+}
+
+/// Raises quiet microphones: the recognizer drops words when speech is faint.
+/// The gain falls at once for loud input, rises slowly, and never attenuates.
+struct Gain {
+    peak: f32,
+    value: f32,
+}
+impl Default for Gain {
+    fn default() -> Self {
+        Self { peak: 0.1, value: 1.0 }
+    }
+}
+impl Gain {
+    fn apply(&mut self, pcm: &mut [f32]) {
+        let loudest = pcm.iter().fold(0.0_f32, |peak, value| peak.max(value.abs()));
+        self.peak = loudest.max(self.peak * 0.999);
+        let target = (0.6 / self.peak).clamp(1.0, 8.0);
+        self.value = if target < self.value {
+            target
+        } else {
+            self.value + (target - self.value) * 0.05
+        };
+        for sample in pcm {
+            *sample = (*sample * self.value).clamp(-1.0, 1.0);
+        }
+    }
+}
+
 #[derive(Default)]
 struct Transcript {
-    committed: String,
+    committed: Vec<Word>,
+    /// Words not final yet.
+    pending: Vec<Word>,
+    /// Every word on screen.
+    shown: Vec<Word>,
     display: String,
 }
 impl Transcript {
     fn update(&mut self, events: Vec<Event>) -> Option<String> {
-        let mut display = None;
+        if events.is_empty() {
+            return None;
+        }
         for event in events {
             match event {
                 Event::Commit(words) => {
-                    append(&mut self.committed, words);
-                    display = Some(self.committed.clone());
+                    self.committed.extend(words);
+                    self.pending.clear();
                 }
                 Event::Replace(words) => {
-                    self.committed.clear();
-                    append(&mut self.committed, words);
-                    display = Some(self.committed.clone());
+                    self.committed = words;
+                    self.pending.clear();
                 }
                 Event::Partial { open, tail } => {
-                    let mut text = self.committed.clone();
-                    append(&mut text, open);
-                    append(&mut text, tail);
-                    display = Some(text);
+                    self.pending = open;
+                    self.pending.extend(tail);
                 }
                 Event::Eou { .. } => {}
             }
         }
-        let text = display?;
+        let mut current = self.committed.clone();
+        current.extend(self.pending.iter().cloned());
+        self.shown = keep_lost(&self.shown, current);
+        let mut text = String::new();
+        append(&mut text, &self.shown);
         if self.display == text {
             return None;
         }
@@ -294,7 +355,37 @@ impl Transcript {
     }
 }
 
-fn append(text: &mut String, words: Vec<Word>) {
+/// The recognizer can revise a stretch of speech into nothing, which would erase
+/// words the speaker has already seen. Keeps runs of three or more such words:
+/// ones with no new word anywhere near their time. Shorter runs are usually
+/// early guesses that it was right to withdraw.
+fn keep_lost(before: &[Word], mut now: Vec<Word>) -> Vec<Word> {
+    const NEAR: f32 = 0.4;
+    let replaced = |old: &Word| {
+        now.iter()
+            .any(|new| new.start < old.end + NEAR && old.start < new.end + NEAR)
+    };
+    let mut lost = Vec::new();
+    let mut run = Vec::new();
+    for old in before {
+        if replaced(old) {
+            if run.len() >= 3 {
+                lost.append(&mut run);
+            }
+            run.clear();
+        } else {
+            run.push(old.clone());
+        }
+    }
+    if run.len() >= 3 {
+        lost.append(&mut run);
+    }
+    now.append(&mut lost);
+    now.sort_by(|a, b| a.start.total_cmp(&b.start));
+    now
+}
+
+fn append(text: &mut String, words: &[Word]) {
     for word in words {
         if !text.is_empty() && !text.ends_with('\n') && !word.join && !word.text.starts_with('\n') {
             text.push(' ');
@@ -314,6 +405,51 @@ mod tests {
         output.extend(resampler.process(&vec![0.25; 44_100 - 123]));
         assert_eq!(output.len(), 16_000);
         assert!(output.iter().all(|&sample| (sample - 0.25).abs() < 1e-6));
+    }
+
+    fn words(text: &str, from: f32) -> Vec<Word> {
+        text.split(' ')
+            .enumerate()
+            .map(|(i, word)| Word {
+                text: word.into(),
+                start: from + i as f32 * 0.5,
+                end: from + i as f32 * 0.5 + 0.4,
+                join: false,
+            })
+            .collect()
+    }
+
+    #[test]
+    fn words_the_recognizer_blanks_stay_on_screen() {
+        let mut transcript = Transcript::default();
+        transcript.update(vec![Event::Partial { open: words("we will ship on friday", 0.0), tail: vec![] }]);
+        transcript.update(vec![Event::Partial { open: words("then rest", 9.0), tail: vec![] }]);
+        assert_eq!(transcript.display, "we will ship on friday then rest");
+    }
+
+    #[test]
+    fn revised_words_are_replaced_and_short_guesses_dropped() {
+        let mut transcript = Transcript::default();
+        transcript.update(vec![Event::Partial { open: words("we wheel ship", 0.0), tail: vec![] }]);
+        transcript.update(vec![Event::Commit(words("We will ship.", 0.0))]);
+        assert_eq!(transcript.display, "We will ship.");
+        transcript.update(vec![Event::Partial { open: words("um", 5.0), tail: vec![] }]);
+        transcript.update(vec![Event::Partial { open: vec![], tail: vec![] }]);
+        assert_eq!(transcript.display, "We will ship.");
+    }
+
+    #[test]
+    fn gain_raises_quiet_input_without_clipping_loud_input() {
+        let mut gain = Gain::default();
+        let mut quiet = [0.05_f32; 160];
+        for _ in 0..600 {
+            quiet = [0.05; 160];
+            gain.apply(&mut quiet);
+        }
+        assert!(quiet[0] > 0.2);
+        let mut loud = [0.9_f32; 160];
+        gain.apply(&mut loud);
+        assert!((loud[0] - 0.9).abs() < 1e-6);
     }
 
     #[test]

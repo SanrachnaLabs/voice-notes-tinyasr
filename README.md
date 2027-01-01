@@ -4,6 +4,10 @@
 
 Talk, and it turns into text on your own computer. No account, no cloud, no subscription, no telemetry. Big Tech does not need to hear your grocery list, your half-formed ideas or your rant about Monday.
 
+### [⬇ Download for Mac (Apple Silicon)](https://github.com/SanrachnaLabs/voice-notes-tinyasr/releases/latest/download/VoiceNotes-TinyASR-mac-arm64.dmg)
+
+Early build. macOS will warn you the first time: see [Install on a Mac](#install-on-a-mac). Windows and Android builds are planned.
+
 <img src="docs/screenshot.jpg" alt="The notes list, shown with made-up sample notes" width="320">
 
 ## Why
@@ -27,9 +31,18 @@ Most voice tools ship your audio to someone else's server, then ask you to trust
 
 Early (`v0.1.0`). Built and tried only on **Apple Silicon Macs**. Windows, Linux and Android targets exist in the code but are untested. Expect rough edges, and please [report them](https://github.com/SanrachnaLabs/voice-notes-tinyasr/issues).
 
-## Run it
+## Install on a Mac
 
-There is no prebuilt download yet, so build it yourself. You need Node.js, Rust and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/).
+1. [Download the `.dmg`](https://github.com/SanrachnaLabs/voice-notes-tinyasr/releases/latest/download/VoiceNotes-TinyASR-mac-arm64.dmg), open it and drag the app to Applications.
+2. Open the app. macOS blocks it, because Apple has not notarized this build.
+3. Go to **System Settings → Privacy & Security**, scroll down and choose **Open Anyway**.
+4. Allow microphone access when asked.
+
+Only do this if you trust the download. You can also build it yourself.
+
+## Build it yourself
+
+You need Node.js, Rust and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/).
 
 ```sh
 git clone https://github.com/SanrachnaLabs/voice-notes-tinyasr.git

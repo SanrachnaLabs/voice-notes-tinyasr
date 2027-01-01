@@ -68,6 +68,9 @@ input[type="range"] { width:100%; accent-color:var(--hi); }
 #live { flex:1; min-height:0; overflow:auto; font-size:28px; font-weight:600; line-height:1.4; white-space:pre-wrap; margin:28px 0 16px; }
 #live:empty::before { content:"Start talking…"; color:var(--dim); }
 #live mark { background:none; color:var(--accent); }
+#wave { height:36px; flex:none; display:flex; align-items:flex-end; gap:3px; margin-bottom:18px; }
+#wave i { flex:1; height:3px; border-radius:2px; background:var(--accent); }
+.recorder:not(.listening) #wave i { background:var(--dim); }
 :root[data-theme="light"] #live mark { color:var(--fg); text-decoration:underline var(--accent) 3px; }
 .done { width:100%; height:60px; flex:none; border-radius:18px; background:var(--hi); color:var(--on); font-weight:700; font-size:17px; }
 .sub { display:flex; justify-content:center; margin-top:14px; }
